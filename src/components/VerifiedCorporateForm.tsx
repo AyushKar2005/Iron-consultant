@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useMemo, useState } from "react";
 import { Loader2, Send, ShieldCheck } from "lucide-react";
 
@@ -10,6 +11,8 @@ const businessTypes = [
   "Corporate Buyer",
   "Real Estate Investor",
 ];
+const formShell =
+  "glass-panel transform-gpu rounded-3xl border border-slate-700/60 bg-slate-950/45 shadow-2xl shadow-black/30 backdrop-blur-xl transition-all duration-300 motion-safe:hover:-translate-y-1 hover:border-amber-500/45 hover:bg-slate-950/60";
 
 export default function VerifiedCorporateForm() {
   const [businessType, setBusinessType] = useState("");
@@ -84,9 +87,9 @@ export default function VerifiedCorporateForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="glass-panel p-6 md:p-8">
-      <div className="mb-8 flex items-center gap-3 border-b border-slate-800 pb-6">
-        <div className="grid h-11 w-11 place-items-center border border-amber-500/40 bg-amber-500/10 text-amber-400">
+    <form onSubmit={handleSubmit} className={`${formShell} p-6 md:p-8`}>
+      <div className="mb-8 flex items-center gap-3 border-b border-slate-800/80 pb-6">
+        <div className="grid h-11 w-11 place-items-center rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-400 shadow-lg shadow-amber-950/20 backdrop-blur-xl">
           <ShieldCheck size={22} />
         </div>
 
@@ -106,7 +109,7 @@ export default function VerifiedCorporateForm() {
           <input
             name="companyName"
             required
-            className="input-shell px-4 py-3"
+            className="input-shell rounded-xl px-4 py-3 transition-all duration-300 focus:-translate-y-0.5 focus:border-amber-500/70"
           />
         </Field>
 
@@ -116,7 +119,7 @@ export default function VerifiedCorporateForm() {
             required
             value={businessType}
             onChange={(event) => setBusinessType(event.target.value)}
-            className="input-shell px-4 py-3"
+            className="input-shell rounded-xl px-4 py-3 transition-all duration-300 focus:-translate-y-0.5 focus:border-amber-500/70"
           >
             <option value="">Select business type</option>
 
@@ -131,7 +134,7 @@ export default function VerifiedCorporateForm() {
             name="registeredOfficeAddress"
             required
             rows={3}
-            className="input-shell px-4 py-3"
+            className="input-shell rounded-xl px-4 py-3 transition-all duration-300 focus:-translate-y-0.5 focus:border-amber-500/70"
           />
         </Field>
 
@@ -141,7 +144,7 @@ export default function VerifiedCorporateForm() {
               name="gstin"
               required
               maxLength={15}
-              className="input-shell px-4 py-3 uppercase"
+              className="input-shell rounded-xl px-4 py-3 uppercase transition-all duration-300 focus:-translate-y-0.5 focus:border-amber-500/70"
               placeholder="15-character GSTIN"
             />
           </Field>
@@ -151,7 +154,7 @@ export default function VerifiedCorporateForm() {
               name="cinNumber"
               required
               maxLength={21}
-              className="input-shell px-4 py-3 uppercase"
+              className="input-shell rounded-xl px-4 py-3 uppercase transition-all duration-300 focus:-translate-y-0.5 focus:border-amber-500/70"
               placeholder="21-character CIN"
             />
           </Field>
@@ -161,21 +164,15 @@ export default function VerifiedCorporateForm() {
           <select
             name="intent"
             required
-            className="input-shell px-4 py-3"
+            className="input-shell rounded-xl px-4 py-3 transition-all duration-300 focus:-translate-y-0.5 focus:border-amber-500/70"
           >
             <option value="">Select requirement</option>
 
-            <option>
-              Iron Sourcing & Trading Consultancy
-            </option>
+            <option>Iron Sourcing & Trading Consultancy</option>
 
-            <option>
-              Fleet Logistics & Transportation Systems
-            </option>
+            <option>Fleet Logistics & Transportation Systems</option>
 
-            <option>
-              Industrial Real Estate & Land Acquisition
-            </option>
+            <option>Industrial Real Estate & Land Acquisition</option>
           </select>
         </Field>
 
@@ -184,7 +181,7 @@ export default function VerifiedCorporateForm() {
             name="message"
             rows={4}
             placeholder={contextualPlaceholder}
-            className="input-shell px-4 py-3"
+            className="input-shell rounded-xl px-4 py-3 transition-all duration-300 focus:-translate-y-0.5 focus:border-amber-500/70"
           />
         </Field>
       </div>
@@ -192,7 +189,7 @@ export default function VerifiedCorporateForm() {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="mt-7 inline-flex w-full items-center justify-center gap-2 bg-amber-500 px-6 py-4 font-black text-slate-950 transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-60"
+       className="mt-7 inline-flex w-full transform-gpu items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 py-4 font-black text-slate-950 shadow-xl shadow-amber-950/30 transition-all duration-300 motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.01] hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
       >
         {status === "loading" ? (
           <>
@@ -209,7 +206,7 @@ export default function VerifiedCorporateForm() {
 
       {message && (
         <p
-          className={`mt-4 border px-4 py-3 text-sm font-semibold ${
+          className={`mt-4 rounded-xl border px-4 py-3 text-sm font-semibold shadow-lg backdrop-blur-xl ${
             status === "success"
               ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
               : "border-red-500/40 bg-red-500/10 text-red-300"
@@ -227,10 +224,10 @@ function Field({
   children,
 }: {
   label: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
-    <label className="block">
+    <label className="block rounded-2xl border border-slate-800/60 bg-slate-950/30 p-3 shadow-lg shadow-black/10 backdrop-blur-xl transition-all duration-300 hover:border-amber-500/30 hover:bg-slate-950/45">
       <span className="mb-2 block text-sm font-bold text-slate-300">
         {label}
       </span>
